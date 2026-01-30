@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Configurador de Bromas</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Configurador de Bromas</h1>
+        <form id="jokeForm">
+            <div class="form-row">
+                <div class="label-col">Select category / categories:</div>
+                <div class="input-col">
+                    <label><input type="radio" name="categoryMode" value="Any" checked> Any</label>
+                    <label><input type="radio" name="categoryMode" value="Custom" id="catCustom"> Custom:</label>
+                    <div id="customCatsList" class="custom-categories">
+                        <label><input type="checkbox" name="categories" value="Programming" disabled>
+                            Programming</label>
+                        <label><input type="checkbox" name="categories" value="Misc" disabled> Misc</label>
+                        <label><input type="checkbox" name="categories" value="Dark" disabled> Dark</label>
+                        <label><input type="checkbox" name="categories" value="Pun" disabled> Pun</label>
+                        <label><input type="checkbox" name="categories" value="Spooky" disabled> Spooky</label>
+                        <label><input type="checkbox" name="categories" value="Christmas" disabled> Christmas</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="label-col">Select language:</div>
+                <div class="input-col">
+                    <select name="language">
+                        <option value="es" selected>es - Spanish</option>
+                        <option value="en">en - English</option>
+                        <option value="de">de - German</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="label-col">Select flags to blacklist:</div>
+                <div class="input-col checkboxes-inline">
+                    <label><input type="checkbox" name="blacklistFlags" value="nsfw"> nsfw</label>
+                    <label><input type="checkbox" name="blacklistFlags" value="religious"> religious</label>
+                    <label><input type="checkbox" name="blacklistFlags" value="political"> political</label>
+                    <label><input type="checkbox" name="blacklistFlags" value="racist"> racist</label>
+                    <label><input type="checkbox" name="blacklistFlags" value="sexist"> sexist</label>
+                    <label><input type="checkbox" name="blacklistFlags" value="explicit"> explicit</label>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="label-col">Format:</div>
+                <div class="input-col">
+                    <label><input type="radio" name="format" value="json" checked> json</label>
+                    <label><input type="radio" name="format" value="xml"> xml</label>
+                    <label><input type="radio" name="format" value="txt"> txt</label>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="label-col">Joke type:</div>
+                <div class="input-col">
+                    <label><input type="checkbox" name="jokeType" value="single" checked> single</label>
+                    <label><input type="checkbox" name="jokeType" value="twopart" checked> twopart</label>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="label-col">Search (optional):</div>
+                <div class="input-col"><input type="text" name="contains"></div>
+            </div>
+
+            <div class="form-row">
+                <div class="label-col">ID range:</div>
+                <div class="input-col">
+                    From: <input type="number" name="idRangeFrom" value="0">
+                    To: <input type="number" name="idRangeTo" value="6">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="label-col">Amount of jokes:</div>
+                <div class="input-col">
+                    <input type="number" name="amount" value="1" min="1" max="10">
+                </div>
+            </div>
+
+            <div class="form-submit">
+                <button type="submit">Obtener Broma</button>
+            </div>
+        </form>
+
+        <div id="resultContainer" style="display:none; margin-top: 20px;">
+            <div id="jokeBox" class="joke-box"></div>
+        </div>
+    </div>
+    <script src="/js/script.js"></script>
+</body>
+
+</html>
